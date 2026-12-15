@@ -494,6 +494,9 @@ writes raise `read_only_store` and a Kuzu file never blocks other readers. Read-
 local HydraDB folder that does not exist, or a FalkorDB graph that does not exist, fails with
 [`database_not_found`](errors.md#database_not_found) instead of being created
 empty.
+SelfGraph creates `~/.selfgraph`, `~/.selfgraph/projects`, and a project's
+`.hydradb` folder readable only by you (mode 0700), and a new default SQLite
+file with mode 0600. It leaves folders and files that already exist as they are.
 
 A FalkorDB `uri` is `host:port`, or a `redis://`, `rediss://`, `falkor://`, or
 `falkors://` URL such as `redis://user:password@host:port`. `rediss://` and
