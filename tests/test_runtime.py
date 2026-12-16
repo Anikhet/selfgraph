@@ -1021,13 +1021,12 @@ def test_default_store_leaves_an_existing_selfgraph_folder_alone(monkeypatch, tm
     pytest.importorskip("kuzu")
     (tmp_path / ".git").mkdir()
     home = tmp_path / "home"
-    (home / ".selfgraph").mkdir(parents=True)
-    os.chmod(home / ".selfgraph", 0o755)
     monkeypatch.setenv("HOME", str(home))
     monkeypatch.setenv("USERPROFILE", str(home))
     monkeypatch.chdir(tmp_path)
     old = os.umask(0o022)
     try:
+        (home / ".selfgraph").mkdir(parents=True)
         runtime._build_store(GraphSettings(store="kuzu"))
         assert oct((home / ".selfgraph").stat().st_mode & 0o777) == oct(0o755)
         assert oct((home / ".selfgraph" / "projects").stat().st_mode & 0o777) == oct(0o700)
