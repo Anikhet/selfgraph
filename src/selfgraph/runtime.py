@@ -1200,7 +1200,7 @@ async def migrate_graph(
     if to_store == "ladybug":
         reader = SQLiteStore(source) if sqlite else source
         open_target, sidecars = LadybugStore, ("", ".wal")
-        if target is None:
+        if not target:
             target = _default_store_path("ladybug")
             _private_default(target, "ladybug")
     else:
