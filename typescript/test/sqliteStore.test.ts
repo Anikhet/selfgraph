@@ -279,8 +279,8 @@ describe.skipIf(sqlite === undefined)("SQLiteStore", () => {
       const store = buildStore(checkSettings({ ...DEFAULT_SETTINGS, store: "sqlite" })) as SQLiteStore;
       await store.initialize();
       await store.close();
-      const modes = [join(home, ".selfgraph"), join(home, ".selfgraph", "projects"), defaultStorePath("sqlite")].map(mode);
-      expect(modes).toEqual(["700", "700", "600"]);
+      const paths = [join(home, ".selfgraph"), join(home, ".selfgraph", "projects"), defaultStorePath("sqlite")];
+      expect(paths.map(mode)).toEqual(["700", "700", "600"]);
       const explicit = join(root, "mine", "g.sqlite");
       const mine = buildStore(checkSettings({ ...DEFAULT_SETTINGS, store: "sqlite", uri: explicit })) as SQLiteStore;
       await mine.initialize();
